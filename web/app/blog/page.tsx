@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { careerCategories } from "../lib/careerContent";
 import { mastAssessmentUrl } from "../lib/mastFunnel";
 import { seoArticles } from "../lib/seoArticles";
+import { TrackedMastLink } from "../components/AnalyticsTracker";
 
 const SITE_URL = "https://mydailydownload.com";
 
@@ -75,12 +76,15 @@ export default function BlogIndexPage() {
             <span className="w-2 h-2 rounded-full bg-[#F2A900]" aria-hidden />
             My Daily Download
           </Link>
-          <a
+          <TrackedMastLink
             href={mastAssessmentUrl("career_hub")}
+            placement="blog_index_nav"
+            data-testid="cta-nav-assessment"
+            data-agent-action="start-assessment"
             className="text-sm font-semibold bg-[#F2A900] text-[#0B0C10] px-5 py-2 rounded-lg hover:bg-[#D49500] transition-colors"
           >
             Get your free AI score
-          </a>
+          </TrackedMastLink>
         </div>
       </nav>
 

@@ -28,7 +28,7 @@ function Section({
 
 export default function PrivacyPage() {
   return (
-    <div className="min-h-screen px-4 py-16" style={{ background: "var(--bg-void)" }}>
+    <main className="min-h-screen px-4 py-16" style={{ background: "var(--bg-void)" }}>
       <div className="max-w-[720px] mx-auto">
         <Link href="/" className="text-sm hover:underline" style={{ color: "var(--accent)" }}>
           ← My Daily Download
@@ -138,6 +138,6 @@ export default function PrivacyPage() {
           </Link>
         </div>
       </div>
-    </div>
+    </main>
   );
 }

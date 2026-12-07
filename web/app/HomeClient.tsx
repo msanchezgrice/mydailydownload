@@ -32,6 +32,7 @@ import {
 } from "lucide-react";
 import TerminalTyping from "./components/TerminalTyping";
 import SampleEmail from "./components/SampleEmail";
+import { TrackedMastLink } from "./components/AnalyticsTracker";
 import {
   careerCategories,
   sampleNewsletters,
@@ -200,14 +201,15 @@ function Navigation() {
               </Link>
             )
           ))}
-          <a
+          <TrackedMastLink
             href={ASSESSMENT_HREF}
+            placement="home_nav"
             data-testid="cta-nav-assessment"
             data-agent-action="start-assessment"
             className="text-sm font-semibold bg-[#F2A900] text-[#0B0C10] px-5 py-2.5 rounded-lg hover:bg-[#D49500] hover:shadow-[0_0_20px_rgba(242,169,0,0.3)] hover:-translate-y-0.5 transition-all duration-200"
           >
             Get your free AI score
-          </a>
+          </TrackedMastLink>
         </div>
 
         <button
@@ -250,15 +252,16 @@ function Navigation() {
                 </Link>
               )
             ))}
-            <a
+            <TrackedMastLink
               href={ASSESSMENT_HREF}
+              placement="home_nav_mobile"
               onClick={() => setMobileOpen(false)}
               data-testid="cta-nav-assessment-mobile"
               data-agent-action="start-assessment"
               className="text-sm font-semibold bg-[#F2A900] text-[#0B0C10] px-5 py-2.5 rounded-lg hover:bg-[#D49500] transition-colors text-center"
             >
               Get your free AI score
-            </a>
+            </TrackedMastLink>
           </div>
         </div>
       )}
@@ -384,12 +387,13 @@ function SignedInHome({ user }: { user: SignedInHomeUser }) {
             My Daily Download is now part of My AI Skill Tutor.
           </span>{" "}
           Your subscription keeps working — and you can now{" "}
-          <a
+          <TrackedMastLink
             href={ASSESSMENT_HREF}
+            placement="signed_in_home_banner"
             className="font-semibold text-[#F2A900] hover:underline"
           >
             get a free 0-100 AI-readiness score for your role
-          </a>{" "}
+          </TrackedMastLink>{" "}
           plus a skill-gap report (about 2 minutes, no account required).
         </div>
         <section className="max-w-[1200px] mx-auto pt-16 md:pt-20">
@@ -521,14 +525,15 @@ function HeroSection() {
             industry — curated for your specific role, not generic tech hype.
           </p>
           <div className="flex flex-wrap gap-4 mt-10">
-            <a
+            <TrackedMastLink
               href={ASSESSMENT_HREF}
+              placement="home_hero"
               data-testid="cta-hero-assessment"
               data-agent-action="start-assessment"
               className="px-8 py-3.5 bg-[#F2A900] text-[#0B0C10] font-semibold rounded-lg hover:bg-[#D49500] hover:shadow-[0_0_20px_rgba(242,169,0,0.3)] hover:-translate-y-0.5 transition-all duration-200"
             >
               Get your free AI-readiness score
-            </a>
+            </TrackedMastLink>
             <Link
               href="/sample"
               data-testid="cta-hero-sample"
@@ -687,12 +692,14 @@ function SamplePreviewSection() {
                 My Daily Download is now part of My AI Skill Tutor.
               </span>{" "}
               Start with{" "}
-              <a
+              <TrackedMastLink
                 href={ASSESSMENT_HREF}
+                placement="home_sample_banner"
+                careerId={selectedCareer}
                 className="font-semibold text-[#F2A900] hover:underline"
               >
                 the free AI-readiness assessment
-              </a>{" "}
+              </TrackedMastLink>{" "}
               — a 0-100 score for your role plus a skill-gap report, in about 2
               minutes with no account.
             </div>
@@ -780,14 +787,15 @@ function PricingSection() {
                 </li>
               ))}
             </ul>
-            <a
+            <TrackedMastLink
               href={ASSESSMENT_HREF}
+              placement="home_pricing_free"
               data-testid="cta-pricing-free"
               data-agent-action="start-assessment"
               className="block text-center w-full py-3.5 border border-white/[0.08] text-[#E6E8EE] font-semibold rounded-lg hover:border-[#F2A900] hover:text-[#F2A900] transition-all duration-200"
             >
               Get your free AI score
-            </a>
+            </TrackedMastLink>
           </div>
 
           <div className="relative bg-[#0B0C10] border-2 border-[#F2A900] rounded-2xl p-8 md:p-10">
@@ -810,14 +818,15 @@ function PricingSection() {
                 </li>
               ))}
             </ul>
-            <a
+            <TrackedMastLink
               href={ASSESSMENT_HREF}
+              placement="home_pricing_pro"
               data-testid="cta-pricing-pro"
               data-agent-action="start-assessment"
               className="block text-center w-full py-3.5 bg-[#F2A900] text-[#0B0C10] font-semibold rounded-lg hover:bg-[#D49500] hover:shadow-[0_0_20px_rgba(242,169,0,0.3)] hover:-translate-y-0.5 transition-all duration-200"
             >
               Start with the free assessment
-            </a>
+            </TrackedMastLink>
           </div>
         </div>
       </div>
@@ -907,14 +916,15 @@ function FinalCTASection() {
               report — about 2 minutes, no account required.
             </p>
             <div className="mt-10">
-              <a
+              <TrackedMastLink
                 href={ASSESSMENT_HREF}
+                placement="home_final_cta"
                 data-testid="cta-final-assessment"
                 data-agent-action="start-assessment"
                 className="inline-block px-12 py-4 bg-[#F2A900] text-[#0B0C10] font-semibold text-lg rounded-lg hover:bg-[#D49500] hover:shadow-[0_0_20px_rgba(242,169,0,0.3)] hover:-translate-y-0.5 transition-all duration-200"
               >
                 Get your free AI-readiness score
-              </a>
+              </TrackedMastLink>
             </div>
             <div className="mt-4">
               <Link

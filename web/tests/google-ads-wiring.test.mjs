@@ -103,7 +103,7 @@ test("Google Ads conversions are wired to confirmed subscribe, checkout start, a
     "Begin checkout conversion should send the provider value and currency",
   );
 
-  const homePage = read("app/page.tsx");
+  const homePage = read("app/HomeClient.tsx");
   assert.match(homePage, /GOOGLE_ADS_PURCHASE_LABEL/);
   assert.match(homePage, /sendGoogleAdsConversion/);
   assert.match(homePage, /value:\s*1\.0/, "Purchase conversion should send the provider value");

@@ -64,6 +64,14 @@ export function trackAnalyticsEvent(
   if (typeof window === "undefined") return;
   const anonymousId = getMddAnonymousId();
   const attribution = { ...captureCurrentAttribution(), ...getStoredAttribution() };
+  const sanitizedProperties = sanitizeAnalyticsProperties(properties);
+
+  const win = window as unknown as {
+    gtag?: (command: "event", name: string, params: Record<string, unknown>) => void;
+  };
+  if (typeof win.gtag === "function") {
+    win.gtag("event", eventName, sanitizedProperties);
+  }
 
   void fetch("/api/analytics", {
     method: "POST",
@@ -78,7 +86,7 @@ export function trackAnalyticsEvent(
       anonymousId,
       url: window.location.href,
       attribution,
-      properties: sanitizeAnalyticsProperties(properties),
+      properties: sanitizedProperties,
     }),
   }).catch(() => {
     /* analytics must never block the product flow */

@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { mastAssessmentUrl } from "../../lib/mastFunnel";
+import { AnalyticsEventMount, TrackedMastLink } from "../../components/AnalyticsTracker";
 import {
   getCareerName,
   getRelatedArticles,
@@ -131,6 +132,10 @@ export default async function BlogArticlePage({
 
   return (
     <div className="min-h-screen bg-[#0B0C10]">
+      <AnalyticsEventMount
+        eventName="career_hub_viewed"
+        properties={{ page: "blog_article", career_id: article.careerId }}
+      />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -147,15 +152,20 @@ export default async function BlogArticlePage({
             <span className="w-2 h-2 rounded-full bg-[#F2A900]" aria-hidden />
             My Daily Download
           </Link>
-          <a
+          <TrackedMastLink
             href={assessmentHref}
+            placement="blog_article_nav"
+            careerId={article.careerId}
+            data-testid="cta-nav-assessment"
+            data-agent-action="start-assessment"
             className="text-sm font-semibold bg-[#F2A900] text-[#0B0C10] px-5 py-2 rounded-lg hover:bg-[#D49500] transition-colors"
           >
             Get your free AI score
-          </a>
+          </TrackedMastLink>
         </div>
       </nav>
 
+      <main>
       <article className="max-w-[760px] mx-auto px-6 pt-16 pb-24">
         <nav aria-label="Breadcrumb" className="mb-10">
           <ol className="flex flex-wrap items-center gap-2 text-sm text-[#8A91A0]">
@@ -287,12 +297,16 @@ export default async function BlogArticlePage({
             assessment to get a 0-100 AI-readiness score for your role plus a
             skill-gap report — about 2 minutes, no account required.
           </p>
-          <a
+          <TrackedMastLink
             href={assessmentHref}
+            placement="blog_article_bottom"
+            careerId={article.careerId}
+            data-testid="cta-article-bottom"
+            data-agent-action="start-assessment"
             className="inline-block mt-6 px-8 py-3.5 bg-[#F2A900] text-[#0B0C10] font-semibold rounded-lg hover:bg-[#D49500] transition-colors"
           >
             Take the free assessment
-          </a>
+          </TrackedMastLink>
         </section>
 
         <section className="mt-14 pt-10 border-t border-white/[0.08]">
@@ -315,6 +329,7 @@ export default async function BlogArticlePage({
           </div>
         </section>
       </article>
+      </main>
 
       <footer className="border-t border-white/[0.08] py-8 px-6 text-center">
         <p className="text-xs text-[#8A91A0]">

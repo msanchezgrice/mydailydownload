@@ -5,6 +5,7 @@ import { careerCategories } from "../../lib/careerContent";
 import { mastAssessmentUrl } from "../../lib/mastFunnel";
 import { getArticlesForCareer } from "../../lib/seoArticles";
 import { getSupabaseAdmin } from "../../lib/supabaseServer";
+import { AnalyticsEventMount, TrackedMastLink } from "../../components/AnalyticsTracker";
 
 /**
  * /ai-for/[career] — the SEO hub. Server-rendered (SSG + ISR) page that pulls
@@ -192,6 +193,10 @@ export default async function CareerHubPage({
 
   return (
     <div className="min-h-screen bg-[#0B0C10]">
+      <AnalyticsEventMount
+        eventName="career_hub_viewed"
+        properties={{ page: "career_hub", career_id: cat.id }}
+      />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -207,15 +212,20 @@ export default async function CareerHubPage({
             <span className="w-2 h-2 rounded-full bg-[#F2A900]" aria-hidden />
             My Daily Download
           </Link>
-          <a
+          <TrackedMastLink
             href={assessmentHref}
+            placement="career_hub_nav"
+            careerId={cat.id}
+            data-testid="cta-nav-assessment"
+            data-agent-action="start-assessment"
             className="text-sm font-semibold bg-[#F2A900] text-[#0B0C10] px-5 py-2 rounded-lg hover:bg-[#D49500] transition-colors"
           >
             Get your free AI score
-          </a>
+          </TrackedMastLink>
         </div>
       </nav>
 
+      <main>
       <article className="max-w-[760px] mx-auto px-6 pt-16 pb-24">
         {/* Header / intro */}
         <p className="section-label mb-4">AI for {cat.name}</p>
@@ -231,12 +241,16 @@ export default async function CareerHubPage({
         </p>
 
         <div className="mt-8 flex flex-wrap gap-4">
-          <a
+          <TrackedMastLink
             href={assessmentHref}
+            placement="career_hub_hero"
+            careerId={cat.id}
+            data-testid="cta-hub-hero"
+            data-agent-action="start-assessment"
             className="px-7 py-3 bg-[#F2A900] text-[#0B0C10] font-semibold rounded-lg hover:bg-[#D49500] hover:-translate-y-0.5 transition-all duration-200"
           >
             Get your free {cat.name} AI score
-          </a>
+          </TrackedMastLink>
           <Link
             href={`/sample?career=${cat.id}`}
             className="px-7 py-3 border border-white/[0.08] text-[#E6E8EE] font-medium rounded-lg hover:border-[#F2A900] hover:text-[#F2A900] transition-all duration-200"
@@ -363,12 +377,16 @@ export default async function CareerHubPage({
             A free 0-100 AI-readiness score for your role plus a skill-gap report.
             Takes about 2 minutes — no account required.
           </p>
-          <a
+          <TrackedMastLink
             href={assessmentHref}
+            placement="career_hub_bottom"
+            careerId={cat.id}
+            data-testid="cta-hub-bottom"
+            data-agent-action="start-assessment"
             className="inline-block mt-6 px-8 py-3.5 bg-[#F2A900] text-[#0B0C10] font-semibold rounded-lg hover:bg-[#D49500] hover:-translate-y-0.5 transition-all duration-200"
           >
             Take the free assessment
-          </a>
+          </TrackedMastLink>
         </div>
 
         {seoArticles.length > 0 && (
@@ -411,6 +429,7 @@ export default async function CareerHubPage({
           </div>
         </div>
       </article>
+      </main>
 
       <footer className="border-t border-white/[0.08] py-8 px-6 text-center">
         <p className="text-xs text-[#8A91A0]">

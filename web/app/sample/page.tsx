@@ -84,29 +84,50 @@ function guideFromRow(row: {
   };
 }
 
+async function fetchLatestGuideForCareer(
+  sb: NonNullable<ReturnType<typeof getSupabaseAdmin>>,
+  careerId: CareerId
+): Promise<BriefingGuide | null> {
+  const { data } = await sb
+    .from("briefings")
+    .select("career_id, date, seniority, blocks_json")
+    .eq("career_id", careerId)
+    .order("date", { ascending: false })
+    .limit(10);
+
+  if (!data || data.length === 0) return null;
+
+  const sorted = [
+    ...data.filter((r) => r.seniority === "Mid Level"),
+    ...data.filter((r) => r.seniority !== "Mid Level"),
+  ];
+  for (const row of sorted) {
+    const guide = guideFromRow(
+      row as {
+        career_id: string;
+        date: string | null;
+        blocks_json: BriefingBlocks | null;
+      }
+    );
+    if (guide) return guide;
+  }
+  return null;
+}
+
 async function fetchLatestGuides(): Promise<Partial<Record<CareerId, BriefingGuide>>> {
   const sb = getSupabaseAdmin();
   if (!sb) return {};
 
   try {
-    const { data } = await sb
-      .from("briefings")
-      .select("career_id, date, blocks_json")
-      .eq("seniority", "Mid Level")
-      .in("career_id", careerIds)
-      .order("date", { ascending: false })
-      .limit(90);
+    // Query each career independently so active daily verticals do not crowd out
+    // archived/retired verticals (such as legal and healthcare) via a global limit.
+    const entries = await Promise.all(
+      careerIds.map((careerId) => fetchLatestGuideForCareer(sb, careerId))
+    );
 
     const guides: Partial<Record<CareerId, BriefingGuide>> = {};
-    for (const row of data ?? []) {
-      const guide = guideFromRow(row as {
-        career_id: string;
-        date: string | null;
-        blocks_json: BriefingBlocks | null;
-      });
-      if (guide && !guides[guide.careerId]) {
-        guides[guide.careerId] = guide;
-      }
+    for (const guide of entries) {
+      if (guide) guides[guide.careerId] = guide;
     }
     return guides;
   } catch {

@@ -17,6 +17,7 @@ import {
   type CareerId,
 } from "../lib/careerContent";
 import { mastAssessmentUrl } from "../lib/mastFunnel";
+import { AnalyticsEventMount, TrackedMastLink } from "../components/AnalyticsTracker";
 
 export interface BriefingGuideItem {
   headline: string;
@@ -380,12 +381,14 @@ function GuidePreview({
         )}
 
         <div className="mt-6 rounded-lg bg-[#0B0C10] px-4 py-3 text-center">
-          <a
+          <TrackedMastLink
             href={mastAssessmentUrl("career_hub", careerId)}
+            placement="sample_guide_card"
+            careerId={careerId}
             className="text-[13px] font-semibold text-[#F2A900] hover:underline"
           >
             Get your free {guide.careerName} AI-readiness score →
-          </a>
+          </TrackedMastLink>
         </div>
       </div>
     </div>
@@ -445,6 +448,10 @@ export default function SampleGuideClient({
 
   return (
     <div className="min-h-screen bg-[#0B0C10]">
+      <AnalyticsEventMount
+        eventName="career_hub_viewed"
+        properties={{ page: "sample", career_id: initialCareer }}
+      />
       <nav className="fixed left-0 right-0 top-0 z-40 border-b border-[rgba(255,255,255,0.06)] bg-[rgba(11,12,16,0.85)] backdrop-blur-xl">
         <div className="mx-auto flex h-16 max-w-[1200px] items-center justify-between px-6">
           <Link
@@ -454,15 +461,18 @@ export default function SampleGuideClient({
             <span className="h-2 w-2 rounded-full bg-[#F2A900]" aria-hidden />
             My Daily Download
           </Link>
-          <a
+          <TrackedMastLink
             href={assessmentHref}
+            placement="sample_nav"
+            careerId={selectedCareer}
             className="rounded-lg bg-[#F2A900] px-5 py-2 text-sm font-semibold text-[#0B0C10] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#D49500]"
           >
             Get your free AI score
-          </a>
+          </TrackedMastLink>
         </div>
       </nav>
 
+      <main>
       <section className="flex flex-col items-center px-6 pb-20 pt-40 text-center">
         <div className="max-w-[740px]">
           <Link
@@ -478,12 +488,14 @@ export default function SampleGuideClient({
             </span>{" "}
             Get a free 0-100 AI-readiness score for your role plus a skill-gap
             report — about 2 minutes, no account required.{" "}
-            <a
+            <TrackedMastLink
               href={assessmentHref}
+              placement="sample_banner"
+              careerId={selectedCareer}
               className="font-semibold text-[#F2A900] hover:underline"
             >
               Take the free assessment →
-            </a>
+            </TrackedMastLink>
           </div>
 
           <div className="section-label mb-4">Profession Guide</div>
@@ -542,13 +554,15 @@ export default function SampleGuideClient({
             minutes, no account required.
           </p>
           <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
-            <a
+            <TrackedMastLink
               href={assessmentHref}
+              placement="sample_mid_cta"
+              careerId={selectedCareer}
               className="inline-flex items-center gap-2 rounded-lg bg-[#F2A900] px-8 py-3.5 font-semibold text-[#0B0C10] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#D49500]"
             >
               Take the free assessment
               <ArrowRight className="h-4 w-4" />
-            </a>
+            </TrackedMastLink>
           </div>
         </div>
       </section>
@@ -617,13 +631,15 @@ export default function SampleGuideClient({
             report — about 2 minutes, no account required.
           </p>
           <div className="mt-8">
-            <a
+            <TrackedMastLink
               href={assessmentHref}
+              placement="sample_bottom_cta"
+              careerId={selectedCareer}
               className="inline-flex items-center gap-2 rounded-lg bg-[#F2A900] px-10 py-4 text-base font-semibold text-[#0B0C10] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#D49500]"
             >
               Get My Free AI Score
               <ArrowRight className="h-5 w-5" />
-            </a>
+            </TrackedMastLink>
           </div>
           <Link
             href="/"
@@ -633,6 +649,7 @@ export default function SampleGuideClient({
           </Link>
         </div>
       </section>
+      </main>
 
       <footer className="border-t border-[rgba(255,255,255,0.06)] px-6 py-8 text-center">
         <div className="flex flex-wrap items-center justify-center gap-4 text-[12px] text-[#8A91A0]">

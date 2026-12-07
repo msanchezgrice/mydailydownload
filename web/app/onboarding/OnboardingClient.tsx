@@ -41,6 +41,7 @@ import {
   careerNewsletters,
 } from "../lib/careerContent";
 import { mastAssessmentUrl } from "../lib/mastFunnel";
+import { TrackedMastLink } from "../components/AnalyticsTracker";
 
 interface OnboardingState {
   step: 1 | 2 | 3;
@@ -369,7 +370,7 @@ export default function OnboardingClient() {
   };
 
   return (
-    <div
+    <main
       className="min-h-screen w-full flex flex-col items-center px-4 py-10"
       style={{ background: "var(--bg-void)" }}
     >
@@ -397,13 +398,15 @@ export default function OnboardingClient() {
         </span>{" "}
         New here? Get a free 0-100 AI-readiness score for your role plus a
         skill-gap report — about 2 minutes, no account required.{" "}
-        <a
+        <TrackedMastLink
           href={mastAssessmentUrl("homepage", searchParams.get("career"))}
+          placement="onboarding_banner"
+          careerId={searchParams.get("career")}
           className="font-semibold hover:underline"
           style={{ color: "var(--accent)" }}
         >
           Take the free assessment →
-        </a>
+        </TrackedMastLink>
       </div>
 
       <StepIndicator currentStep={state.step} />
@@ -461,12 +464,14 @@ export default function OnboardingClient() {
               {state.inputMethod === "linkedin" && (
                 <div className="animate-[fadeIn_0.3s_ease-out]">
                   <label
+                    htmlFor="linkedin-url-input"
                     className="block text-sm font-medium mb-2"
                     style={{ color: "var(--text-secondary)" }}
                   >
                     LinkedIn Profile URL
                   </label>
                   <input
+                    id="linkedin-url-input"
                     type="url"
                     placeholder="https://linkedin.com/in/yourprofile"
                     value={state.linkedinUrl}
@@ -764,12 +769,14 @@ export default function OnboardingClient() {
             {/* Email Field */}
             <div className={`mt-8 ${shakeEmail ? "animate-shake" : ""}`}>
               <label
+                htmlFor="onboarding-email-input"
                 className="block text-sm font-medium mb-2"
                 style={{ color: "var(--text-secondary)" }}
               >
                 Your email address
               </label>
               <input
+                id="onboarding-email-input"
                 type="email"
                 placeholder="you@company.com"
                 value={state.email}
@@ -791,8 +798,19 @@ export default function OnboardingClient() {
                 }}
               />
 
-              <label className="flex items-start gap-3 mt-4 cursor-pointer group">
+              <label
+                htmlFor="agree-newsletter"
+                className="flex items-start gap-3 mt-4 cursor-pointer group"
+              >
+                <input
+                  id="agree-newsletter"
+                  type="checkbox"
+                  checked={state.agreeToNewsletter}
+                  onChange={(e) => update("agreeToNewsletter", e.target.checked)}
+                  className="sr-only"
+                />
                 <div
+                  aria-hidden="true"
                   className="w-5 h-5 rounded border flex items-center justify-center flex-shrink-0 mt-0.5 transition-all duration-200"
                   style={{
                     borderColor: state.agreeToNewsletter
@@ -802,9 +820,6 @@ export default function OnboardingClient() {
                       ? "var(--accent)"
                       : "transparent",
                   }}
-                  onClick={() =>
-                    update("agreeToNewsletter", !state.agreeToNewsletter)
-                  }
                 >
                   {state.agreeToNewsletter && (
                     <Check className="w-3.5 h-3.5" style={{ color: "#0B0C10" }} />
@@ -1469,6 +1484,6 @@ export default function OnboardingClient() {
           Sign in
         </SignInTextButton>
       </p>
-    </div>
+    </main>
   );
 }

@@ -17,7 +17,7 @@ const defaultLines = [
   "> Seniority: Mid-Level",
   "> Interests: AI Tools, Product Strategy",
   "> Generating personalized briefing...",
-  "> Scanning 50+ sources...",
+  "> Scanning trusted industry sources...",
   "> ✓ Your Daily Download is ready",
 ];
 
@@ -109,7 +109,8 @@ export default function TerminalTyping({
             }`}
           >
             {line}
-            {i === currentLineIndex && currentLineIndex < lines.length && (
+            {((i === currentLineIndex && currentLineIndex < lines.length) ||
+              (i === displayedLines.length - 1 && currentLineIndex >= lines.length)) && (
               <span
                 className={`inline-block w-2 h-4 ml-0.5 align-middle bg-[#F2A900] transition-opacity duration-100 ${
                   showCursor ? "opacity-100" : "opacity-0"
@@ -118,16 +119,6 @@ export default function TerminalTyping({
             )}
           </div>
         ))}
-        {currentLineIndex >= lines.length && (
-          <div className="text-emerald-400">
-            {displayedLines[displayedLines.length - 1]}
-            <span
-              className={`inline-block w-2 h-4 ml-0.5 align-middle bg-[#F2A900] transition-opacity duration-100 ${
-                showCursor ? "opacity-100" : "opacity-0"
-              }`}
-            />
-          </div>
-        )}
       </div>
     </div>
   );

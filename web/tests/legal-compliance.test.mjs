@@ -68,8 +68,8 @@ test("contact page includes support and owner/legal contact", () => {
 
 test("primary footers link to legal, contact, and refund routes", () => {
   for (const path of [
-    "app/page.tsx",
-    "app/sample/page.tsx",
+    "app/HomeClient.tsx",
+    "app/sample/SampleGuideClient.tsx",
     "app/ai-for/[career]/page.tsx",
   ]) {
     for (const href of ['href="/privacy"', 'href="/terms"', 'href="/contact"', 'href="/refunds"']) {
@@ -84,7 +84,7 @@ test("sitemap exposes contact and refund routes", () => {
 });
 
 test("launch copy avoids unsupported implementation claims", () => {
-  const checkedFiles = ["app/page.tsx", "app/onboarding/OnboardingClient.tsx"];
+  const checkedFiles = ["app/HomeClient.tsx", "app/components/TerminalTyping.tsx", "app/onboarding/OnboardingClient.tsx"];
   for (const path of checkedFiles) {
     const text = read(path);
     for (const unsupported of [
@@ -106,8 +106,8 @@ test("launch copy avoids unsupported implementation claims", () => {
 });
 
 test("pricing and archive copy match the spec boundary", () => {
-  assertIncludes("app/page.tsx", "Rolling trailing 2-week archive");
-  assertIncludes("app/page.tsx", "Friday Roundup deep-dive");
+  assertIncludes("app/HomeClient.tsx", "Rolling trailing 2-week archive");
+  assertIncludes("app/HomeClient.tsx", "Friday Roundup deep-dive");
   assertIncludes("app/onboarding/OnboardingClient.tsx", "rolling 2-week archive");
   assertIncludes("app/onboarding/OnboardingClient.tsx", "full archive access");
 });
