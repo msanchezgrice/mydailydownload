@@ -52,3 +52,33 @@ test("/ai-for directory page lists all career hubs and is included in sitemap", 
   assert.match(aiForIndex, /careerCategories\.map/);
   assert.match(read("app/sitemap.ts"), /\/ai-for`/);
 });
+
+test("SampleEmail defers locale date rendering to client snapshot so SSR/hydration match", () => {
+  const sampleEmail = read("app/components/SampleEmail.tsx");
+  assert.match(sampleEmail, /useSyncExternalStore/);
+  assert.doesNotMatch(sampleEmail, /dayKeyForDate\(\)/);
+});
+
+test("/ai-for/[career] metadata avoids duplicating template brand suffix and /sign-in sets noindex", () => {
+  const careerHub = read("app/ai-for/[career]/page.tsx");
+  assert.match(careerHub, /title:\s*shortTitle/);
+  assert.doesNotMatch(careerHub, /return\s*\{\s*title,\s*description/);
+  const signIn = read("app/sign-in/[[...sign-in]]/page.tsx");
+  assert.match(signIn, /index:\s*false/);
+});
+
+test("HomeClient labels the sample career selector and passes selectedCareer to /sample", () => {
+  const home = read("app/HomeClient.tsx");
+  assert.match(home, /htmlFor="home-sample-career-select"/);
+  assert.match(home, /id="home-sample-career-select"/);
+  assert.match(home, /href=\{`\/sample\?career=\$\{selectedCareer\}`\}/);
+});
+
+test("clientAnalytics queues/retries gtag when lazyOnload has not initialized yet", () => {
+  const clientAnalytics = read("app/lib/clientAnalytics.ts");
+  assert.match(clientAnalytics, /dispatchClientGtagEvent/);
+  assert.match(clientAnalytics, /setInterval/);
+  assert.match(clientAnalytics, /skipGa4:\s*true/);
+  const analyticsServer = read("app/lib/analyticsServer.ts");
+  assert.match(analyticsServer, /input\.skipGa4/);
+});

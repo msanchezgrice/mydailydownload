@@ -1,10 +1,9 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import {
   sampleNewsletters,
   formatFor,
-  dayKeyForDate,
   DAY_ROTATION,
   type SampleNewsletter,
   type CareerId,
@@ -58,6 +57,10 @@ function Eyebrow({ children }: { children: React.ReactNode }) {
   );
 }
 
+const emptySubscribe = () => () => {};
+const getClientShortDate = () =>
+  new Date().toLocaleDateString("en-US", { month: "short", day: "numeric" });
+
 export default function SampleEmail({
   careerId,
   content,
@@ -73,12 +76,17 @@ export default function SampleEmail({
   const data = sanitizeNewsletter(rawData);
 
   const fmt = formatFor(data);
-  const day: DayKey = dayKey ?? fmt.signatureDay ?? dayKeyForDate();
+  const day: DayKey = dayKey ?? fmt.signatureDay ?? "mon";
   const rotation = DAY_ROTATION[day];
   const label = careerName ?? data.careerName;
-  const dateStr =
-    todayDate ??
-    new Date().toLocaleDateString("en-US", { month: "short", day: "numeric" });
+  // Defer locale-sensitive date rendering until client snapshot to prevent SSR
+  // UTC vs local-timezone React hydration mismatch (#418).
+  const clientDate = useSyncExternalStore(
+    emptySubscribe,
+    getClientShortDate,
+    () => "",
+  );
+  const dateStr = todayDate ?? clientDate;
 
   const [shown, setShown] = useState(false);
   useEffect(() => {
@@ -107,7 +115,7 @@ export default function SampleEmail({
           </span>
         </div>
         <span className="text-[#8A91A0] text-[11px]">
-          {label} · {rotation.theme} · {dateStr}
+          {label} · {rotation.theme}{dateStr ? ` · ${dateStr}` : ""}
         </span>
       </div>
 

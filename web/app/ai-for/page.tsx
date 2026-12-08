@@ -41,12 +41,12 @@ export default function AiForIndexPage() {
       />
 
       <nav className="sticky top-0 z-40 backdrop-blur-xl bg-[rgba(11,12,16,0.85)] border-b border-white/[0.06]">
-        <div className="max-w-[1080px] mx-auto px-6 h-16 flex items-center justify-between">
+        <div className="max-w-[1080px] mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
           <Link
             href="/"
-            className="flex items-center gap-2 text-[15px] font-semibold text-[#E6E8EE] hover:text-[#F2A900] transition-colors"
+            className="flex items-center gap-2 whitespace-nowrap text-sm sm:text-[15px] font-semibold text-[#E6E8EE] hover:text-[#F2A900] transition-colors"
           >
-            <span className="w-2 h-2 rounded-full bg-[#F2A900]" aria-hidden />
+            <span className="w-2 h-2 rounded-full bg-[#F2A900] shrink-0" aria-hidden />
             My Daily Download
           </Link>
           <TrackedMastLink
@@ -54,7 +54,7 @@ export default function AiForIndexPage() {
             placement="ai_for_index_nav"
             data-testid="cta-nav-assessment"
             data-agent-action="start-assessment"
-            className="text-sm font-semibold bg-[#F2A900] text-[#0B0C10] px-5 py-2 rounded-lg hover:bg-[#D49500] transition-colors"
+            className="whitespace-nowrap text-xs sm:text-sm font-semibold bg-[#F2A900] text-[#0B0C10] px-3.5 sm:px-5 py-2 rounded-lg hover:bg-[#D49500] transition-colors"
           >
             Get your free AI score
           </TrackedMastLink>
@@ -96,7 +96,7 @@ export default function AiForIndexPage() {
 
       <footer className="border-t border-white/[0.08] py-8 px-6 text-center">
         <p className="text-xs text-[#8A91A0]">
-          © {new Date().getFullYear()} My Daily Download ·{" "}
+          © {new Date().getUTCFullYear()} My Daily Download ·{" "}
           <Link href="/privacy" className="hover:text-[#F2A900]">
             Privacy
           </Link>{" "}

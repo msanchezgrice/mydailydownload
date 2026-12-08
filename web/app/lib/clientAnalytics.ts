@@ -57,6 +57,36 @@ export function getStoredAttribution(): AttributionParams {
   return readJson<AttributionParams>(ATTRIBUTION_KEY, {});
 }
 
+function dispatchClientGtagEvent(
+  eventName: AnalyticsEventName,
+  properties: Record<string, unknown>,
+): void {
+  const payload =
+    eventName === "cta_clicked"
+      ? { ...properties, transport_type: "beacon" }
+      : properties;
+  const win = window as unknown as {
+    gtag?: (command: "event", name: string, params: Record<string, unknown>) => void;
+  };
+  if (typeof win.gtag === "function") {
+    win.gtag("event", eventName, payload);
+    return;
+  }
+
+  // gtag.js loads with strategy="lazyOnload" to protect LCP, so mount events
+  // wait briefly until window.gtag initializes after load/config.
+  let attempts = 0;
+  const timer = window.setInterval(() => {
+    attempts += 1;
+    if (typeof win.gtag === "function") {
+      window.clearInterval(timer);
+      win.gtag("event", eventName, payload);
+    } else if (attempts >= 25) {
+      window.clearInterval(timer);
+    }
+  }, 200);
+}
+
 export function trackAnalyticsEvent(
   eventName: AnalyticsEventName,
   properties: Record<string, unknown> = {},
@@ -66,12 +96,7 @@ export function trackAnalyticsEvent(
   const attribution = { ...captureCurrentAttribution(), ...getStoredAttribution() };
   const sanitizedProperties = sanitizeAnalyticsProperties(properties);
 
-  const win = window as unknown as {
-    gtag?: (command: "event", name: string, params: Record<string, unknown>) => void;
-  };
-  if (typeof win.gtag === "function") {
-    win.gtag("event", eventName, sanitizedProperties);
-  }
+  dispatchClientGtagEvent(eventName, sanitizedProperties);
 
   void fetch("/api/analytics", {
     method: "POST",
@@ -87,6 +112,7 @@ export function trackAnalyticsEvent(
       url: window.location.href,
       attribution,
       properties: sanitizedProperties,
+      skipGa4: true,
     }),
   }).catch(() => {
     /* analytics must never block the product flow */

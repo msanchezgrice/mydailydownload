@@ -453,19 +453,19 @@ export default function SampleGuideClient({
         properties={{ page: "sample", career_id: initialCareer }}
       />
       <nav className="fixed left-0 right-0 top-0 z-40 border-b border-[rgba(255,255,255,0.06)] bg-[rgba(11,12,16,0.85)] backdrop-blur-xl">
-        <div className="mx-auto flex h-16 max-w-[1200px] items-center justify-between px-6">
+        <div className="mx-auto flex h-16 max-w-[1200px] items-center justify-between gap-3 px-4 sm:px-6">
           <Link
             href="/"
-            className="flex items-center gap-2 text-[15px] font-bold text-[#E6E8EE] transition-colors hover:text-[#F2A900]"
+            className="flex items-center gap-2 whitespace-nowrap text-sm sm:text-[15px] font-bold text-[#E6E8EE] transition-colors hover:text-[#F2A900]"
           >
-            <span className="h-2 w-2 rounded-full bg-[#F2A900]" aria-hidden />
+            <span className="h-2 w-2 rounded-full bg-[#F2A900] shrink-0" aria-hidden />
             My Daily Download
           </Link>
           <TrackedMastLink
             href={assessmentHref}
             placement="sample_nav"
             careerId={selectedCareer}
-            className="rounded-lg bg-[#F2A900] px-5 py-2 text-sm font-semibold text-[#0B0C10] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#D49500]"
+            className="whitespace-nowrap rounded-lg bg-[#F2A900] px-3.5 sm:px-5 py-2 text-xs sm:text-sm font-semibold text-[#0B0C10] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#D49500]"
           >
             Get your free AI score
           </TrackedMastLink>
@@ -654,7 +654,7 @@ export default function SampleGuideClient({
       <footer className="border-t border-[rgba(255,255,255,0.06)] px-6 py-8 text-center">
         <div className="flex flex-wrap items-center justify-center gap-4 text-[12px] text-[#8A91A0]">
           <span>
-            © {new Date().getFullYear()} My Daily Download. Every item cites a real
+            © {new Date().getUTCFullYear()} My Daily Download. Every item cites a real
             source.
           </span>
           <Link href="/privacy" className="hover:text-[#F2A900]">

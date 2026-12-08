@@ -576,7 +576,7 @@ function TrustBar() {
           {trustPoints.map((name) => (
             <span
               key={name}
-              className="text-[#8A91A0]/70 font-semibold text-sm tracking-wide hover:text-[#F2A900] transition-all duration-300"
+              className="text-[#A0A8B8] font-semibold text-sm tracking-wide hover:text-[#F2A900] transition-all duration-300"
             >
               {name}
             </span>
@@ -705,10 +705,14 @@ function SamplePreviewSection() {
             </div>
 
             <div className="mb-6">
-              <label className="text-xs text-[#8A91A0] mb-2 block">
+              <label
+                htmlFor="home-sample-career-select"
+                className="text-xs text-[#8A91A0] mb-2 block"
+              >
                 Preview for:
               </label>
               <select
+                id="home-sample-career-select"
                 value={selectedCareer}
                 onChange={(e) => setSelectedCareer(e.target.value)}
                 className="bg-[#1A1D23] border border-white/[0.08] rounded-lg px-4 py-2.5 text-sm text-[#E6E8EE] focus:outline-none focus:border-[#F2A900] cursor-pointer"
@@ -722,7 +726,7 @@ function SamplePreviewSection() {
             </div>
 
             <Link
-              href="/sample"
+              href={`/sample?career=${selectedCareer}`}
               className="inline-flex items-center gap-2 px-6 py-3 border border-white/[0.08] text-[#E6E8EE] font-medium rounded-lg hover:border-[#F2A900] hover:text-[#F2A900] transition-all duration-200"
             >
               View Full Guide →
@@ -977,7 +981,7 @@ function SiteFooter() {
           </a>
         </div>
         <p className="text-xs text-[#8A91A0]">
-          © {new Date().getFullYear()} My Daily Download. Every item cites a real
+          © {new Date().getUTCFullYear()} My Daily Download. Every item cites a real
           source.
         </p>
       </div>

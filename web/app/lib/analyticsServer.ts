@@ -26,6 +26,7 @@ export interface AnalyticsDispatchInput {
   userAgent?: string;
   attribution?: AttributionParams;
   properties?: Record<string, unknown>;
+  skipGa4?: boolean;
 }
 
 export interface AnalyticsDispatchResult {
@@ -115,7 +116,9 @@ export async function dispatchAnalyticsEvent(
   }
 
   const ga4ApiSecret = clean(process.env.GA4_API_SECRET);
-  if (GA_MEASUREMENT_ID && ga4ApiSecret) {
+  if (input.skipGa4) {
+    providers.push(providerReceipt("ga4", "skipped", { reason: "handled_client_side" }));
+  } else if (GA_MEASUREMENT_ID && ga4ApiSecret) {
     const params = new URLSearchParams({
       measurement_id: GA_MEASUREMENT_ID,
       api_secret: ga4ApiSecret,

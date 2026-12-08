@@ -40,6 +40,7 @@ export async function POST(req: NextRequest) {
         ? (body.properties as Record<string, unknown>)
         : {},
     ),
+    skipGa4: body.skipGa4 === true,
   });
 
   return NextResponse.json(result);
