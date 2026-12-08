@@ -525,13 +525,13 @@ function HeroSection() {
             role in 2 minutes with a free 0–100 AI-readiness score and ranked
             skill gaps — paired with source-cited daily AI briefings.
           </p>
-          <div className="flex flex-wrap gap-4 mt-10">
+          <div className="flex flex-wrap gap-3.5 mt-10">
             <TrackedMastLink
               href={ASSESSMENT_HREF}
               placement="home_hero"
               data-testid="cta-hero-assessment"
               data-agent-action="start-assessment"
-              className="px-8 py-3.5 bg-[#F2A900] text-[#0B0C10] font-semibold rounded-lg hover:bg-[#D49500] hover:shadow-[0_0_20px_rgba(242,169,0,0.3)] hover:-translate-y-0.5 transition-all duration-200"
+              className="px-7 py-3.5 bg-[#F2A900] text-[#0B0C10] font-semibold rounded-lg hover:bg-[#D49500] hover:shadow-[0_0_20px_rgba(242,169,0,0.3)] hover:-translate-y-0.5 transition-all duration-200"
             >
               Get your free AI-readiness score
             </TrackedMastLink>
@@ -539,9 +539,9 @@ function HeroSection() {
               href="/sample"
               data-testid="cta-hero-sample"
               data-agent-action="view-sample"
-              className="px-8 py-3.5 border border-white/[0.08] text-[#E6E8EE] font-medium rounded-lg hover:border-[#F2A900] hover:text-[#F2A900] transition-all duration-200"
+              className="px-7 py-3.5 border border-white/[0.08] text-[#E6E8EE] font-medium rounded-lg hover:border-[#F2A900] hover:text-[#F2A900] transition-all duration-200"
             >
-              Browse role briefings
+              See role guides
             </Link>
           </div>
           <p className="mt-6 text-sm text-[#A0A8B8]">
