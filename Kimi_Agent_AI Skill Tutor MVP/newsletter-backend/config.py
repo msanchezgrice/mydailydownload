@@ -38,7 +38,7 @@ CAREER_CATEGORIES = [
     {"id": "content-creation", "name": "Content Creation", "search_terms": "AI content creation, video AI, AI writing tools"},
     {"id": "consulting", "name": "Consulting", "search_terms": "AI consulting, enterprise AI, digital transformation AI"},
     {"id": "legal", "name": "Legal", "search_terms": "AI legal tools, legal tech AI, contract AI"},
-    {"id": "healthcare", "name": "Healthcare", "search_terms": "AI healthcare, medical AI, health tech"},
+    {"id": "healthcare", "name": "Healthcare", "search_terms": "AI healthcare, clinical AI, medical AI, hospital AI"},
     {"id": "entrepreneurship", "name": "Entrepreneurship", "search_terms": "AI startups, founder AI tools, AI business"},
 ]
 

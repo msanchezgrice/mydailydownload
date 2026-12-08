@@ -91,47 +91,47 @@ const ASSESSMENT_HREF = mastAssessmentUrl("homepage");
 
 const faqData = [
   {
+    q: "How do My Daily Download and My AI Skill Tutor work together?",
+    a: "My Daily Download is now part of My AI Skill Tutor. You can explore source-cited daily AI briefings across 15 professions here, and take My AI Skill Tutor's free 2-minute assessment to get a 0–100 AI-readiness score, ranked skill gaps, and a 30-day action plan for your role.",
+  },
+  {
+    q: "Do I need an account or credit card for the free AI-readiness assessment?",
+    a: "No. You can pick your career role, answer five quick questions, and receive your 0–100 AI-readiness score and skill-gap breakdown without creating an account or entering payment details.",
+  },
+  {
     q: "What makes this different from other AI newsletters?",
-    a: "Most AI newsletters send the same content to everyone. We personalize every briefing to your specific career — a Product Manager gets product-focused AI news, while a Marketer gets marketing-focused updates.",
+    a: "Most AI newsletters send the same content to everyone. We personalize every briefing to your specific career — a Product Manager gets product-focused AI news, while a Marketer gets marketing-focused updates — and My AI Skill Tutor turns those signals into concrete role skills.",
   },
   {
-    q: "How does the LinkedIn/resume analysis work?",
-    a: "At launch, LinkedIn and resume inputs are used only to suggest a correctable briefing profile. You always confirm or edit your career category and seniority before subscribing.",
+    q: "Can existing subscribers still manage their briefing or change categories?",
+    a: "Yes. Existing My Daily Download subscriptions keep running as normal. Sign in to update your profile, or email support@mydailydownload.com to change your career category, seniority, or delivery preferences.",
   },
   {
-    q: "Can I change my career category later?",
-    a: "Yes. Email support@mydailydownload.com and we can update your career category, seniority, or interests.",
-  },
-  {
-    q: "What time is the newsletter delivered?",
-    a: "We deliver at 7 AM in your local timezone by default. You can change this to morning (7 AM), midday (12 PM), or evening (6 PM).",
-  },
-  {
-    q: "How do I cancel?",
-    a: "You can cancel anytime. Pro access continues through the paid period; pro-rated refunds are not offered by default but are reviewed case-by-case through support.",
+    q: "What time are briefings delivered, and how do I cancel?",
+    a: "Daily briefings deliver at 7 AM in your local timezone by default (or 12 PM / 6 PM). You can cancel anytime via the one-click unsubscribe link in every email or by emailing support@mydailydownload.com. Pro access continues through the paid period; pro-rated refunds are not offered by default but are reviewed case-by-case.",
   },
 ];
 
 const howItWorksCards = [
   {
     icon: Briefcase,
-    title: "Tell us your career",
+    title: "Take the 2-minute assessment",
     description:
-      "Drop your LinkedIn URL, upload your resume, or pick your career category from 15 professional verticals. You confirm the final profile before subscribing.",
+      "Select your career role, experience, and goals on My AI Skill Tutor and answer five role-grounded questions — no account required.",
     step: "01",
   },
   {
     icon: Sparkles,
-    title: "Our AI researches for you",
+    title: "Get your 0–100 score & skill-gap plan",
     description:
-      "We assemble source-cited AI news, tools, and trends relevant to your role. No generic tech hype, just the items that move your work forward.",
+      "See your AI-readiness score benchmarked for your role, your top skill gaps ranked by market impact, and a practical 30-day plan.",
     step: "02",
   },
   {
     icon: Mail,
-    title: "Get your daily edge",
+    title: "Stay sharp with daily role briefings",
     description:
-      "Every morning, a curated email hits your inbox with the AI news, tools, and tactics that actually matter for your career — with clear explanations and action steps.",
+      "Follow source-cited AI news, tools, and workflow playbooks curated across 15 professions — every item linked to its original source.",
     step: "03",
   },
 ];
@@ -516,13 +516,14 @@ function HeroSection() {
 
       <div className="max-w-[1200px] mx-auto w-full px-4 pt-24 pb-16 grid lg:grid-cols-2 gap-12 items-center relative z-10">
         <div className="max-w-[600px]">
-          <p className="section-label mb-6">Personalized AI Intelligence</p>
+          <p className="section-label mb-6">My Daily Download × My AI Skill Tutor</p>
           <h1 className="text-[clamp(36px,5vw,64px)] font-bold text-[#E6E8EE] leading-[1.1] tracking-[-0.03em]">
-            AI news that actually matters to your career
+            AI intelligence &amp; skill readiness for your career
           </h1>
-          <p className="mt-6 text-lg md:text-xl text-[#8A91A0] max-w-[480px] leading-relaxed">
-            Get a daily briefing of the AI tools, news, and tactics shaping your
-            industry — curated for your specific role, not generic tech hype.
+          <p className="mt-6 text-lg md:text-xl text-[#8A91A0] max-w-[520px] leading-relaxed">
+            My Daily Download is now part of My AI Skill Tutor. Benchmark your
+            role in 2 minutes with a free 0–100 AI-readiness score and ranked
+            skill gaps — paired with source-cited daily AI briefings.
           </p>
           <div className="flex flex-wrap gap-4 mt-10">
             <TrackedMastLink
@@ -540,13 +541,11 @@ function HeroSection() {
               data-agent-action="view-sample"
               className="px-8 py-3.5 border border-white/[0.08] text-[#E6E8EE] font-medium rounded-lg hover:border-[#F2A900] hover:text-[#F2A900] transition-all duration-200"
             >
-              See a Guide
+              Browse role briefings
             </Link>
           </div>
-          <p className="mt-6 text-sm text-[#8A91A0]">
-            My Daily Download is now part of My AI Skill Tutor. The free
-            assessment gives you a 0-100 AI-readiness score for your role plus a
-            skill-gap report — about 2 minutes, no account required.
+          <p className="mt-6 text-sm text-[#A0A8B8]">
+            Free 0–100 role score · Ranked skill-gap report · 30-day plan · ~2 min, no account required
           </p>
         </div>
 
@@ -561,16 +560,16 @@ function HeroSection() {
 /* ───────── Trust Bar ───────── */
 function TrustBar() {
   const trustPoints = [
-    "Double opt-in",
-    "One-click unsubscribe",
-    "Real sources only",
+    "2-min free score",
+    "No account required",
+    "Real cited sources",
     "No profile data in ads",
   ];
   return (
     <div className="w-full bg-[#1A1D23] border-y border-white/[0.08] py-8 px-4">
       <div className="max-w-[1200px] mx-auto flex flex-col md:flex-row items-center justify-center gap-6 md:gap-12">
         <span className="text-sm text-[#8A91A0] whitespace-nowrap">
-          Built for inbox trust
+          Built for clarity &amp; trust
         </span>
         <div className="flex flex-wrap items-center justify-center gap-8 md:gap-12">
           {trustPoints.map((name) => (
@@ -595,10 +594,11 @@ function HowItWorksSection() {
         <div className="text-center mb-16">
           <p className="section-label mb-4">How It Works</p>
           <h2 className="text-[clamp(28px,4vw,40px)] font-semibold text-[#E6E8EE] tracking-[-0.02em]">
-            Your Daily AI Briefing in 3 Steps
+            From AI-Readiness Benchmark to Daily Edge
           </h2>
-          <p className="mt-4 text-lg text-[#8A91A0] max-w-[500px] mx-auto">
-            From profile to personalized insights — every morning.
+          <p className="mt-4 text-lg text-[#8A91A0] max-w-[540px] mx-auto">
+            Benchmark where your role stands in 2 minutes, then stay current
+            without generic tech hype.
           </p>
         </div>
 
@@ -672,37 +672,23 @@ function SamplePreviewSection() {
     id: s.careerId,
     name: s.careerName,
   }));
+  const selectedCareerName =
+    careerOptions.find((opt) => opt.id === selectedCareer)?.name ?? "your role";
 
   return (
-    <section className="w-full bg-[#0B0C10] py-24 md:py-32 px-4">
+    <section id="preview" className="w-full bg-[#0B0C10] py-24 md:py-32 px-4">
       <div className="max-w-[1200px] mx-auto">
         <div className="grid lg:grid-cols-2 gap-12 items-center">
           <div>
-            <p className="section-label mb-4">See It In Action</p>
+            <p className="section-label mb-4">Daily Briefing Preview</p>
             <h2 className="text-[clamp(28px,4vw,40px)] font-semibold text-[#E6E8EE] tracking-[-0.02em] mb-4">
-              See what you&apos;ll get every morning
+              See the briefing — then benchmark your role
             </h2>
-            <p className="text-base text-[#8A91A0] max-w-[440px] leading-relaxed mb-6">
-              A clean, scannable email with the AI news and tools that matter for
-              your role. No fluff. No generic roundups. Just your edge.
+            <p className="text-base text-[#8A91A0] max-w-[460px] leading-relaxed mb-6">
+              Preview how My Daily Download curates real, source-cited AI moves
+              for 15 careers — then run the 2-minute My AI Skill Tutor
+              assessment to see where your {selectedCareerName} AI skills stand.
             </p>
-
-            <div className="mb-6 max-w-[440px] rounded-xl border border-[#F2A900]/30 bg-[#F2A900]/[0.06] p-4 text-sm text-[#8A91A0] leading-relaxed">
-              <span className="font-semibold text-[#E6E8EE]">
-                My Daily Download is now part of My AI Skill Tutor.
-              </span>{" "}
-              Start with{" "}
-              <TrackedMastLink
-                href={ASSESSMENT_HREF}
-                placement="home_sample_banner"
-                careerId={selectedCareer}
-                className="font-semibold text-[#F2A900] hover:underline"
-              >
-                the free AI-readiness assessment
-              </TrackedMastLink>{" "}
-              — a 0-100 score for your role plus a skill-gap report, in about 2
-              minutes with no account.
-            </div>
 
             <div className="mb-6">
               <label
@@ -725,16 +711,34 @@ function SamplePreviewSection() {
               </select>
             </div>
 
-            <Link
-              href={`/sample?career=${selectedCareer}`}
-              className="inline-flex items-center gap-2 px-6 py-3 border border-white/[0.08] text-[#E6E8EE] font-medium rounded-lg hover:border-[#F2A900] hover:text-[#F2A900] transition-all duration-200"
-            >
-              View Full Guide →
-            </Link>
+            <div className="flex flex-wrap items-center gap-3">
+              <TrackedMastLink
+                href={mastAssessmentUrl("homepage", selectedCareer)}
+                placement="home_sample_cta"
+                careerId={selectedCareer}
+                data-testid="cta-sample-section-assessment"
+                data-agent-action="start-assessment"
+                className="inline-flex items-center gap-2 px-6 py-3 bg-[#F2A900] text-[#0B0C10] font-semibold rounded-lg hover:bg-[#D49500] hover:shadow-[0_0_20px_rgba(242,169,0,0.3)] hover:-translate-y-0.5 transition-all duration-200"
+              >
+                Score my {selectedCareerName} AI skills →
+              </TrackedMastLink>
+              <Link
+                href={`/sample?career=${selectedCareer}`}
+                className="inline-flex items-center gap-2 px-6 py-3 border border-white/[0.08] text-[#E6E8EE] font-medium rounded-lg hover:border-[#F2A900] hover:text-[#F2A900] transition-all duration-200"
+              >
+                View Full Guide →
+              </Link>
+            </div>
+            <p className="mt-3 text-xs text-[#8A91A0]">
+              Free 0–100 score + skill-gap report for {selectedCareerName} · ~2 min, no account required.
+            </p>
           </div>
 
           <div>
-            <SampleEmail careerId={selectedCareer} />
+            <SampleEmail
+              careerId={selectedCareer}
+              ctaPlacement="home_sample_card"
+            />
           </div>
         </div>
       </div>
@@ -745,45 +749,45 @@ function SamplePreviewSection() {
 /* ───────── Pricing ───────── */
 function PricingSection() {
   const freeFeatures = [
-    "Daily personalized AI briefing",
-    "1 career profile",
-    "Rolling trailing 2-week archive",
-    "One-click unsubscribe",
+    "0–100 AI-readiness score (~2 min, no account)",
+    "Skill-gap report ranked by market impact",
+    "Personalized 30-day action plan",
+    "Public role guides & Rolling trailing 2-week archive previews",
   ];
-  const proFeatures = [
-    "Everything in Free",
-    "Friday Roundup deep-dive",
-    "Full archive access",
-    "Tool and prompt extras",
-    "Priority support",
+  const tutorFeatures = [
+    "Everything in Free assessment & report",
+    "Daily career-specific AI news briefings in your dashboard",
+    "Dedicated AI skills modules + 24/7 AI tutor",
+    "Legacy subscriber perks (Friday Roundup deep-dive & full archive) stay active",
   ];
 
   return (
     <section id="pricing" className="w-full bg-[#1A1D23] py-24 md:py-32 px-4">
-      <div className="max-w-[800px] mx-auto">
+      <div className="max-w-[840px] mx-auto">
         <div className="text-center mb-16">
-          <p className="section-label mb-4">Simple Pricing</p>
+          <p className="section-label mb-4">Free Assessment &amp; Tutor Access</p>
           <h2 className="text-[clamp(28px,4vw,40px)] font-semibold text-[#E6E8EE] tracking-[-0.02em]">
-            Start Free. Upgrade When You&apos;re Hooked.
+            Start Free with Your AI Score. Go Deeper When You&apos;re Ready.
           </h2>
-          <p className="mt-4 text-base text-[#8A91A0]">
-            No credit card required. Cancel anytime.
-          </p>
-          <p className="mt-2 text-sm text-[#8A91A0]">
-            My Daily Download is now part of My AI Skill Tutor — new signups
-            start with the free AI-readiness assessment.
+          <p className="mt-4 text-base text-[#8A91A0] max-w-[580px] mx-auto">
+            My Daily Download is now part of My AI Skill Tutor — no credit card
+            or account required to get your score and skill-gap report.
           </p>
         </div>
 
         <div className="grid md:grid-cols-2 gap-8">
-          <div className="bg-[#0B0C10] border border-white/[0.08] rounded-2xl p-8 md:p-10">
-            <h3 className="text-2xl font-semibold text-[#E6E8EE] mb-2">Free</h3>
-            <div className="flex items-baseline gap-1 mb-2">
+          <div className="bg-[#0B0C10] border border-white/[0.08] rounded-2xl p-8 md:p-10 flex flex-col">
+            <h3 className="text-2xl font-semibold text-[#E6E8EE] mb-2">
+              Free Assessment &amp; Guides
+            </h3>
+            <div className="flex items-baseline gap-1.5 mb-2">
               <span className="text-5xl font-bold text-[#E6E8EE]">$0</span>
-              <span className="text-base text-[#8A91A0]">/month</span>
+              <span className="text-base text-[#8A91A0]">/ 2 min</span>
             </div>
-            <p className="text-sm text-[#8A91A0] mb-8">Perfect for trying it out.</p>
-            <ul className="space-y-4 mb-8">
+            <p className="text-sm text-[#8A91A0] mb-8">
+              Benchmark your role and browse daily briefings.
+            </p>
+            <ul className="space-y-4 mb-8 flex-1">
               {freeFeatures.map((f) => (
                 <li key={f} className="flex items-start gap-3">
                   <Check className="w-4 h-4 text-[#F2A900] mt-0.5 shrink-0" />
@@ -802,20 +806,22 @@ function PricingSection() {
             </TrackedMastLink>
           </div>
 
-          <div className="relative bg-[#0B0C10] border-2 border-[#F2A900] rounded-2xl p-8 md:p-10">
+          <div className="relative bg-[#0B0C10] border-2 border-[#F2A900] rounded-2xl p-8 md:p-10 flex flex-col">
             <div className="absolute top-0 right-0 bg-[#F2A900] text-[#0B0C10] text-[11px] font-semibold uppercase px-3 py-1.5 rounded-bl-xl rounded-tr-[14px]">
-              Most Popular
+              Full Ecosystem
             </div>
-            <h3 className="text-2xl font-semibold text-[#E6E8EE] mb-2">Pro</h3>
-            <div className="flex items-baseline gap-1 mb-2">
-              <span className="text-5xl font-bold text-[#F2A900]">$19</span>
+            <h3 className="text-2xl font-semibold text-[#E6E8EE] mb-2">
+              My AI Skill Tutor
+            </h3>
+            <div className="flex items-baseline gap-1.5 mb-2">
+              <span className="text-5xl font-bold text-[#F2A900]">$49.99</span>
               <span className="text-base text-[#8A91A0]">/month</span>
             </div>
             <p className="text-sm text-[#8A91A0] mb-8">
-              For professionals who take AI seriously.
+              Unlocked via 7-day trial after your free assessment. Cancel anytime.
             </p>
-            <ul className="space-y-4 mb-8">
-              {proFeatures.map((f) => (
+            <ul className="space-y-4 mb-8 flex-1">
+              {tutorFeatures.map((f) => (
                 <li key={f} className="flex items-start gap-3">
                   <Check className="w-4 h-4 text-[#F2A900] mt-0.5 shrink-0" />
                   <span className="text-sm text-[#E6E8EE]">{f}</span>
@@ -829,10 +835,18 @@ function PricingSection() {
               data-agent-action="start-assessment"
               className="block text-center w-full py-3.5 bg-[#F2A900] text-[#0B0C10] font-semibold rounded-lg hover:bg-[#D49500] hover:shadow-[0_0_20px_rgba(242,169,0,0.3)] hover:-translate-y-0.5 transition-all duration-200"
             >
-              Start with the free assessment
+              Start with the free assessment →
             </TrackedMastLink>
           </div>
         </div>
+
+        <p className="mt-6 text-center text-xs text-[#8A91A0]">
+          Existing My Daily Download subscriber?{" "}
+          <Link href="/onboarding" className="text-[#F2A900] hover:underline">
+            Manage your legacy briefing profile
+          </Link>
+          .
+        </p>
       </div>
     </section>
   );
@@ -912,12 +926,12 @@ function FinalCTASection() {
           />
           <div className="relative z-10">
             <h2 className="text-[clamp(28px,5vw,48px)] font-bold text-[#E6E8EE] tracking-[-0.02em]">
-              Stay ahead of AI. Stay ahead of your peers.
+              Benchmark your AI readiness. Keep your daily edge.
             </h2>
-            <p className="mt-6 text-lg text-[#8A91A0] max-w-[480px] mx-auto">
+            <p className="mt-6 text-lg text-[#8A91A0] max-w-[490px] mx-auto">
               My Daily Download is now part of My AI Skill Tutor. Start with a
-              free 0-100 AI-readiness score for your role plus a skill-gap
-              report — about 2 minutes, no account required.
+              free 0–100 AI-readiness score for your role, ranked skill gaps,
+              and a 30-day plan — about 2 minutes, no account required.
             </p>
             <div className="mt-10">
               <TrackedMastLink
@@ -935,7 +949,7 @@ function FinalCTASection() {
                 href="/sample"
                 className="text-sm text-[#8A91A0] hover:text-[#F2A900] transition-colors"
               >
-                Or view a guide first
+                Or browse daily role briefings →
               </Link>
             </div>
           </div>
