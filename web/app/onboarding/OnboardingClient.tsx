@@ -1372,7 +1372,7 @@ export default function OnboardingClient() {
             )}
 
             <div className="mt-8">
-              <SampleEmail careerId={detectedCareerId} />
+              <SampleEmail careerId={detectedCareerId} ctaMode="onboarding" />
             </div>
 
             <button

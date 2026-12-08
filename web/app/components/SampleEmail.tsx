@@ -9,6 +9,8 @@ import {
   type CareerId,
   type DayKey,
 } from "../lib/careerContent";
+import { mastAssessmentUrl } from "../lib/mastFunnel";
+import { TrackedMastLink } from "./AnalyticsTracker";
 
 /**
  * NewsletterPreview (exported as SampleEmail for back-compat).
@@ -22,6 +24,8 @@ interface SampleEmailProps {
   careerName?: string;
   todayDate?: string;
   dayKey?: DayKey;
+  ctaMode?: "assessment" | "onboarding";
+  ctaPlacement?: string;
   className?: string;
 }
 
@@ -67,6 +71,8 @@ export default function SampleEmail({
   careerName,
   todayDate,
   dayKey,
+  ctaMode = "assessment",
+  ctaPlacement = "sample_email_card",
   className = "",
 }: SampleEmailProps) {
   const rawData: SampleNewsletter =
@@ -311,13 +317,28 @@ export default function SampleEmail({
         )}
 
         {/* CTA footer */}
-        <div className="mt-6 rounded-lg bg-[#F8F9FA] px-4 py-3 text-center">
-          <span className="text-[#B07A00] text-[13px] font-semibold">
-            Get the full briefing — go Pro →
-          </span>
+        <div className="mt-6">
+          {ctaMode === "onboarding" ? (
+            <div className="rounded-lg bg-[#F8F9FA] px-4 py-3 text-center">
+              <span className="text-[#B07A00] text-[13px] font-semibold">
+                Choose your delivery plan below ↓
+              </span>
+            </div>
+          ) : (
+            <TrackedMastLink
+              href={mastAssessmentUrl("homepage", data.careerId)}
+              placement={ctaPlacement}
+              careerId={data.careerId}
+              data-testid="cta-sample-email-assessment"
+              data-agent-action="start-assessment"
+              className="block rounded-lg bg-[#0B0C10] px-4 py-3 text-center text-[13px] font-semibold text-[#F2A900] hover:bg-[#1A1D23] transition-colors"
+            >
+              Benchmark your {label} AI score (free, 2 min) →
+            </TrackedMastLink>
+          )}
         </div>
-        <p className="text-[11px] text-[#9aa0ad] text-center mt-3">
-          guide preview · {label} format · {rotation.theme} rotation
+        <p className="text-[11px] text-[#7A8194] text-center mt-3">
+          {label} briefing preview · {rotation.theme} · paired with My AI Skill Tutor
         </p>
       </div>
     </div>

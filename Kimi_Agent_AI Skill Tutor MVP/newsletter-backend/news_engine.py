@@ -78,11 +78,12 @@ STOPWORDS = {
 # Fetch
 # ──────────────────────────────────────────────────────────────────────────
 def _clean_html(text: str) -> str:
-    """Strip tags + collapse whitespace from a feed summary (no network)."""
+    """Strip tags, control characters, + collapse whitespace from a feed summary (no network)."""
     if not text:
         return ""
     text = re.sub(r"<[^>]+>", " ", text)
     text = unescape(text)
+    text = re.sub(r"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]", " ", text)
     text = re.sub(r"\s+", " ", text).strip()
     return text
 

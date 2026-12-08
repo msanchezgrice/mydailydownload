@@ -12,13 +12,12 @@ interface TerminalTypingProps {
 }
 
 const defaultLines = [
-  "> Analyzing career profile...",
-  "> Role: Product Manager",
-  "> Seniority: Mid-Level",
-  "> Interests: AI Tools, Product Strategy",
-  "> Generating personalized briefing...",
-  "> Scanning trusted industry sources...",
-  "> ✓ Your Daily Download is ready",
+  "> Reading career role & goals...",
+  "> Role: Product Manager · Mid-Level",
+  "> Benchmarking AI readiness (0-100)...",
+  "> Ranking skill gaps by market impact...",
+  "> Pairing with daily role briefing...",
+  "> ✓ Readiness score + 30-day plan ready",
 ];
 
 export default function TerminalTyping({
@@ -89,7 +88,7 @@ export default function TerminalTyping({
         <div className="w-3 h-3 rounded-full bg-[#FEBC2E]" />
         <div className="w-3 h-3 rounded-full bg-[#28C840]" />
         <span className="ml-3 text-xs text-[#8A91A0] font-mono">
-          my-daily-download — profile-analysis
+          my-daily-download → my-ai-skill-tutor
         </span>
       </div>
 

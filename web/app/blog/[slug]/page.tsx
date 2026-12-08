@@ -245,7 +245,11 @@ export default async function BlogArticlePage({
 
         {article.contextualLinks && article.contextualLinks.length > 0 && (
           <section className="mt-12">
-            <p className="section-label mb-4">Related marketing workflows</p>
+            <p className="section-label mb-4">
+              {article.careerId === "marketing"
+                ? "Related marketing workflows"
+                : `Related workflows for ${article.audience.toLowerCase()}`}
+            </p>
             <div className="grid gap-4">
               {article.contextualLinks.map((contextualLink) => (
                 <Link
