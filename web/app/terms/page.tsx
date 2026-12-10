@@ -96,7 +96,7 @@ export default function TermsPage() {
 
           <Section title="Changes & contact">
             We may update these Terms; material changes will be posted here with a new
-            date. Owner and legal contact: Miguel Sanchez-Grice. Questions:{" "}
+            date. Legal contact: My Daily Download. Questions:{" "}
             <a href="mailto:support@mydailydownload.com" style={{ color: "var(--accent)" }}>
               support@mydailydownload.com
             </a>

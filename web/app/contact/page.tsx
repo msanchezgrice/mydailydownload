@@ -56,9 +56,8 @@ export default function ContactPage() {
             .
           </Section>
 
-          <Section title="Owner and legal contact">
-            My Daily Download is operated by Miguel Sanchez-Grice. Legal, privacy, and
-            billing notices can be sent to{" "}
+          <Section title="Legal contact">
+            My Daily Download handles legal, privacy, and billing notices at{" "}
             <a href="mailto:support@mydailydownload.com" style={{ color: "var(--accent)" }}>
               support@mydailydownload.com
             </a>

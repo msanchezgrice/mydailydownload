@@ -43,22 +43,38 @@ export default function SignInPage() {
             appearance={{
               variables: {
                 colorPrimary: "#F2A900",
+                colorPrimaryForeground: "#0B0C10",
                 colorBackground: "#14171D",
+                colorForeground: "#F3F4F6",
+                colorMuted: "#1C2029",
+                colorMutedForeground: "#B4BAC6",
+                colorInput: "#0B0C10",
+                colorInputForeground: "#F3F4F6",
+                colorNeutral: "#FFFFFF",
                 borderRadius: "8px",
               },
               elements: {
                 rootBox: "w-full",
                 cardBox: "w-full shadow-none",
-                card: "bg-[#14171D] border border-white/[0.08] shadow-none",
-                footer: "bg-[#14171D]",
-                headerTitle: "text-[#E6E8EE]",
-                headerSubtitle: "text-[#8A91A0]",
+                card: "bg-[#14171D] border border-white/[0.12] shadow-none text-[#F3F4F6]",
+                footer: "bg-[#14171D] text-[#B4BAC6]",
+                footerActionText: "text-[#B4BAC6]",
+                footerActionLink: "text-[#F2A900] hover:text-[#FFD15C]",
+                headerTitle: "text-[#F3F4F6]",
+                headerSubtitle: "text-[#B4BAC6]",
+                dividerLine: "bg-white/[0.12]",
+                dividerText: "text-[#B4BAC6]",
+                formFieldLabel: "text-[#E6E8EE]",
+                formFieldHintText: "text-[#B4BAC6]",
+                identityPreviewText: "text-[#F3F4F6]",
+                identityPreviewEditButton: "text-[#F2A900]",
                 formButtonPrimary:
-                  "bg-[#F2A900] text-[#0B0C10] hover:bg-[#D49500]",
+                  "bg-[#F2A900] text-[#0B0C10] font-semibold hover:bg-[#D49500]",
                 socialButtonsBlockButton:
-                  "bg-[#0B0C10] border-white/[0.08] text-[#E6E8EE]",
+                  "bg-[#1C2029] border border-white/[0.16] text-[#F3F4F6] hover:bg-[#252B37]",
+                socialButtonsBlockButtonText: "text-[#F3F4F6] font-medium",
                 formFieldInput:
-                  "bg-[#0B0C10] border-white/[0.08] text-[#E6E8EE]",
+                  "bg-[#0B0C10] border border-white/[0.16] text-[#F3F4F6] placeholder:text-[#9CA3AF]",
               },
             }}
           />

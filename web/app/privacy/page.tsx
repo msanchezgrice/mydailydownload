@@ -50,8 +50,8 @@ export default function PrivacyPage() {
         >
           <Section title="Who we are">
             My Daily Download (&quot;we&quot;, &quot;us&quot;) operates the daily,
-            career-personalized AI newsletter at mydailydownload.com. Owner and
-            legal contact: Miguel Sanchez-Grice. Questions:{" "}
+            career-personalized AI newsletter at mydailydownload.com. Legal contact:
+            My Daily Download. Questions:{" "}
             <a href="mailto:support@mydailydownload.com" style={{ color: "var(--accent)" }}>
               support@mydailydownload.com
             </a>
